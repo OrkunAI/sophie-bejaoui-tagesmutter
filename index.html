@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophie Bejaoui – Tagesmutter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #7a9e7e;
+    --sage-light: #e8f0e9;
+    --sage-dark: #4a6b4e;
+    --cream: #faf8f4;
+    --warm: #f5ede0;
+    --text: #2c2c2a;
+    --text-muted: #6b6b68;
+    --border: rgba(122,158,126,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--sage-dark);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  .badge-free {
+    background: var(--sage);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    animation: pulse-badge 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+  }
+
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    gap: 4rem;
+  }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-text h1 em { color: var(--sage-dark); font-style: italic; }
+
+  .hero-text p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    max-width: 420px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--sage-dark);
+    color: white;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(74,107,78,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    border: 1.5px solid var(--sage);
+    color: var(--sage-dark);
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-left: 1rem;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { background: var(--sage-light); }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .avatar-ring {
+    width: 320px;
+    height: 320px;
+    border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+    background: linear-gradient(135deg, var(--sage-light), var(--warm));
+    border: 3px solid var(--sage);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    animation: morph 8s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @keyframes morph {
+    0%, 100% { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+    33% { border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%; }
+    66% { border-radius: 55% 45% 60% 40% / 40% 60% 45% 55%; }
+  }
+
+  .avatar-initials {
+    font-size: 3.5rem;
+    color: var(--sage-dark);
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .avatar-name {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .floating-tag {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--sage-dark);
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .tag-1 { top: 20px; right: -30px; animation: float1 4s ease-in-out infinite; }
+  .tag-2 { bottom: 60px; left: -40px; animation: float2 5s ease-in-out infinite; }
+  .tag-3 { bottom: 20px; right: -20px; animation: float1 4.5s ease-in-out infinite 1s; }
+
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  section { scroll-margin-top: 72px; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    font-size: 1.025rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 1rem;
+    font-size: 1.025rem;
+  }
+
+  .about-facts { display: grid; gap: 1rem; }
+
+  .fact-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: transform 0.2s;
+  }
+
+  .fact-card:hover { transform: translateY(-2px); }
+
+  .fact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .fact-content strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+    color: var(--text);
+  }
+
+  .fact-content span { font-size: 0.85rem; color: var(--text-muted); }
+
+  .plaetze-section { background: var(--sage-dark); color: white; }
+  .plaetze-section .section-label { color: var(--sage-light); }
+  .plaetze-section .section-title { color: white; }
+
+  .plaetze-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .plaetze-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .plaetze-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: white;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .plaetze-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 300; }
+
+  .cta-white {
+    display: inline-block;
+    background: white;
+    color: var(--sage-dark);
+    text-decoration: none;
+    padding: 0.85rem 2.25rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 2.5rem;
+    transition: transform 0.2s;
+  }
+
+  .cta-white:hover { transform: translateY(-2px); }
+
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .doc-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .doc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  }
+
+  .doc-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .doc-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 4px; color: var(--text); }
+  .doc-desc { font-size: 0.83rem; color: var(--text-muted); font-weight: 300; line-height: 1.5; }
+
+  .doc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: var(--sage-dark);
+    font-weight: 500;
+    margin-top: 8px;
+    text-decoration: none;
+  }
+
+  .transport-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .transport-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 0.2s;
+  }
+
+  .transport-card:hover { transform: translateY(-2px); }
+
+  .transport-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .transport-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+
+  .tram-color { background: #fdeacf; }
+  .bus-color { background: #e0eeff; }
+  .walk-color { background: var(--sage-light); }
+  .transport-type { font-weight: 500; font-size: 0.9rem; color: var(--text); }
+
+  .line-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin: 2px;
+  }
+
+  .line-tram { background: #fdeacf; color: #8a5c12; }
+  .line-bus { background: #e0eeff; color: #1a4a8a; }
+  .transport-detail { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.5rem; font-weight: 300; }
+
+  .kontakt-section { background: var(--warm); }
+
+  .kontakt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .kontakt-info p { color: var(--text-muted); font-weight: 300; margin-bottom: 1.5rem; }
+  .kontakt-items { list-style: none; }
+
+  .kontakt-items li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+
+  .kontakt-items li:last-child { border-bottom: none; }
+
+  .kontakt-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .kontakt-card {
+    background: var(--sage-dark);
+    color: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .kontakt-card .avatar-big {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: white;
+    margin: 0 auto 1rem;
+  }
+
+  .kontakt-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.35rem; }
+  .kontakt-card p { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 300; margin-bottom: 1.5rem; }
+
+  .kontakt-card a {
+    display: block;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    transition: background 0.2s;
+  }
+
+  .kontakt-card a:hover { background: rgba(255,255,255,0.22); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; min-height: auto; padding: 3rem 1.25rem; }
+    .hero-visual { order: -1; }
+    .avatar-ring { width: 240px; height: 240px; }
+    .about-grid, .kontakt-grid, .docs-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .floating-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sophie Bejaoui</div>
+  <ul class="nav-links">
+    <li><a href="#ueber-mich">Über mich</a></li>
+    <li><a href="#plaetze">Freie Plätze</a></li>
+    <li><a href="#dokumente">Konzepte</a></li>
+    <li><a href="#anfahrt">Anfahrt</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <span class="badge-free">● Plätze frei</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <p class="section-label">Herzlich willkommen</p>
+    <h1>Eine liebevolle <em>Tagesmutter</em> für Ihr Kind</h1>
+    <p>Ich begleite Kinder in ihrer wichtigsten Entwicklungsphase – mit Herz, Fachwissen und einem geborgenen Umfeld.</p>
+    <a href="#kontakt" class="btn-primary">Jetzt anfragen</a>
+    <a href="#ueber-mich" class="btn-secondary">Mehr erfahren</a>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-initials">SB</div>
+      <div class="avatar-name">Tagesmutter</div>
+    </div>
+    <div class="floating-tag tag-1">🌱 Pädagogisch begleitet</div>
+    <div class="floating-tag tag-2">💛 Liebevolle Betreuung</div>
+    <div class="floating-tag tag-3">✅ Plätze verfügbar</div>
+  </div>
+</div>
+
+<section id="ueber-mich">
+  <div class="section-inner">
+    <p class="section-label">Über mich</p>
+    <h2 class="section-title">Ich bin Sophie –<br>Ihre Tagesmutter mit Herz</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Als qualifizierte Kindertagespflegeperson biete ich eine liebevolle, verlässliche und pädagogisch fundierte Betreuung für Ihr Kind in einem familiären Umfeld.</p>
+        <p>Ich glaube daran, dass jedes Kind seinen eigenen Rhythmus hat. In meiner Tagespflege findet Ihr Kind Geborgenheit, Struktur und jede Menge Raum zum Entdecken und Wachsen.</p>
+        <p>Mit meiner Ausbildung und regelmäßigen Weiterbildungen bin ich bestens auf die Bedürfnisse von Kleinstkindern vorbereitet.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact-card">
+          <div class="fact-icon">🎓</div>
+          <div class="fact-content">
+            <strong>Qualifizierte Ausbildung</strong>
+            <span>Zertifizierte Kindertagespflegeperson nach DJI-Curriculum</span>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">👶</div>
+          <div class="fact-content">
+            <strong>Altersgruppe</strong>
+            <span>Kinder von 0 bis 3 Jahren</span>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">🕐</div>
+          <div class="fact-content">
+            <strong>Betreuungszeiten</strong>
+            <span>Montag bis Freitag, flexibel nach Absprache</span>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">🏡</div>
+          <div class="fact-content">
+            <strong>Betreuungsort</strong>
+            <span>In meiner Wohnung, familiäre Atmosphäre</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plaetze" class="plaetze-section">
+  <div class="section-inner">
+    <p class="section-label">Aktuelle Verfügbarkeit</p>
+    <h2 class="section-title">Freie Betreuungsplätze</h2>
+    <div class="plaetze-grid">
+      <div class="plaetze-card">
+        <div class="plaetze-number">2</div>
+        <div class="plaetze-label">Plätze aktuell verfügbar</div>
+      </div>
+      <div class="plaetze-card">
+        <div class="plaetze-number">max. 5</div>
+        <div class="plaetze-label">Kinder insgesamt</div>
+      </div>
+      <div class="plaetze-card">
+        <div class="plaetze-number">ab sofort</div>
+        <div class="plaetze-label">Aufnahme möglich</div>
+      </div>
+    </div>
+    <a href="#kontakt" class="cta-white">Platz anfragen →</a>
+  </div>
+</section>
+
+<section id="dokumente">
+  <div class="section-inner">
+    <p class="section-label">Transparenz & Qualität</p>
+    <h2 class="section-title">Meine Konzepte</h2>
+    <p class="section-desc">Transparenz ist mir wichtig. Hier finden Sie meine pädagogischen Grundlagen und Schutzkonzepte zum Herunterladen.</p>
+    <div class="docs-grid">
+      <a href="paedagogische-konzeption.pdf" class="doc-card">
+        <div class="doc-icon">📋</div>
+        <div>
+          <div class="doc-title">Pädagogische Konzeption</div>
+          <div class="doc-desc">Meine pädagogischen Werte, Ziele und Methoden in der Kindertagespflege.</div>
+          <span class="doc-link">PDF herunterladen →</span>
+        </div>
+      </a>
+      <a href="kinderschutzkonzept.pdf" class="doc-card">
+        <div class="doc-icon">🛡️</div>
+        <div>
+          <div class="doc-title">Kinderschutzkonzept</div>
+          <div class="doc-desc">Wie ich das Wohl Ihres Kindes schütze und bei Bedarf handle.</div>
+          <span class="doc-link">PDF herunterladen →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="anfahrt">
+  <div class="section-inner">
+    <p class="section-label">So finden Sie mich</p>
+    <h2 class="section-title">Anfahrt & Lage</h2>
+    <p class="section-desc">Gut erreichbar mit öffentlichen Verkehrsmitteln. Bitte tragen Sie hier Ihre genaue Adresse ein.</p>
+    <div class="transport-grid">
+      <div class="transport-card">
+        <div class="transport-header">
+          <div class="transport-icon-wrap tram-color">🚋</div>
+          <span class="transport-type">Straßenbahn</span>
+        </div>
+        <span class="line-badge line-tram">Linie X</span>
+        <span class="line-badge line-tram">Linie Y</span>
+        <p class="transport-detail">Haltestelle: <strong>[Haltestelle eintragen]</strong><br>ca. X Minuten Fußweg</p>
+      </div>
+      <div class="transport-card">
+        <div class="transport-header">
+          <div class="transport-icon-wrap bus-color">🚌</div>
+          <span class="transport-type">Bus</span>
+        </div>
+        <span class="line-badge line-bus">Linie X</span>
+        <p class="transport-detail">Haltestelle: <strong>[Haltestelle eintragen]</strong><br>ca. X Minuten Fußweg</p>
+      </div>
+      <div class="transport-card">
+        <div class="transport-header">
+          <div class="transport-icon-wrap walk-color">🚶</div>
+          <span class="transport-type">Zu Fuß</span>
+        </div>
+        <p class="transport-detail">Von Haltestelle [X] in ca. X Minuten erreichbar. Kinderwagen-freundlicher Weg.</p>
+      </div>
+      <div class="transport-card">
+        <div class="transport-header">
+          <div class="transport-icon-wrap" style="background:#f0f0f0;">🅿️</div>
+          <span class="transport-type">Parken</span>
+        </div>
+        <p class="transport-detail">Parkplätze in der Nähe vorhanden.<br>[Straße/Hinweis eintragen]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="kontakt-section">
+  <div class="section-inner">
+    <p class="section-label">Kontakt aufnehmen</p>
+    <h2 class="section-title">Ich freue mich auf Sie!</h2>
+    <div class="kontakt-grid">
+      <div class="kontakt-info">
+        <p>Haben Sie Fragen oder möchten Sie einen Besichtigungstermin vereinbaren? Melden Sie sich gerne – ich antworte so schnell wie möglich.</p>
+        <ul class="kontakt-items">
+          <li>
+            <div class="kontakt-icon">📞</div>
+            <div>
+              <strong>Telefon</strong><br>
+              <span style="color:var(--text-muted); font-size:0.9rem;">[Nummer eintragen]</span>
+            </div>
+          </li>
+          <li>
+            <div class="kontakt-icon">✉️</div>
+            <div>
+              <strong>E-Mail</strong><br>
+              <span style="color:var(--text-muted); font-size:0.9rem;">sophie.bejaoui@[domain].de</span>
+            </div>
+          </li>
+          <li>
+            <div class="kontakt-icon">📍</div>
+            <div>
+              <strong>Adresse</strong><br>
+              <span style="color:var(--text-muted); font-size:0.9rem;">[Straße, PLZ Ort eintragen]</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="kontakt-card">
+          <div class="avatar-big">SB</div>
+          <h3>Sophie Bejaoui</h3>
+          <p>Kindertagespflegeperson<br>Tagesmutter</p>
+          <a href="tel:+49">📞 Jetzt anrufen</a>
+          <a href="mailto:sophie@bejaoui.de">✉️ E-Mail schreiben</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Sophie Bejaoui · Kindertagespflege · Alle Rechte vorbehalten ·
+  <a href="#" style="color:var(--sage-dark); text-decoration:none;">Impressum</a> ·
+  <a href="#" style="color:var(--sage-dark); text-decoration:none;">Datenschutz</a>
+</footer>
+
+</body>
+</html>
